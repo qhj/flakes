@@ -64,6 +64,7 @@ pkgs.mkShellNoCC {
 
       mkdir -p .vscode
       ln -sf ${settings} .vscode/settings.json
+      sed -i 's|https://biomejs\.dev/schemas/[^/]*/schema\.json|https://biomejs.dev/schemas/${biome.version}/schema.json|' biome.json
 
       export SHELL=${pkgs.lib.getExe fish}
       exec "$SHELL"
